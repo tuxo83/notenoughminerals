@@ -1,0 +1,39 @@
+# Temporary address until the NotEnoughMinerals.eu domain is bought (then: baseURL + static/CNAME)
+baseURL = "https://tuxo83.github.io/notenoughminerals/"
+languageCode = "en"
+title = "NotEnoughMinerals"
+theme = "PaperMod"
+enableRobotsTXT = true
+
+[params]
+  description = "Notes on free tools, data access and digital freedom, by tuxo83."
+  author = "tuxo83"
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowCodeCopyButtons = true
+  [params.assets]
+    favicon = "favicon.ico"
+    favicon16x16 = "favicon-16x16.png"
+    favicon32x32 = "favicon-32x32.png"
+    apple_touch_icon = "apple-touch-icon.png"
+  [params.label]
+    text = "NotEnoughMinerals"
+    icon = "logo-64.png"
+    iconHeight = 32
+  [params.homeInfoParams]
+    Title = "NotEnoughMinerals"
+    Content = "Free tools, your own data, and the walls being built around it."
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/tuxo83"
+
+[menu]
+  [[menu.main]]
+    name = "Posts"
+    url = "posts/"
+    weight = 10
+  [[menu.main]]
+    name = "About"
+    url = "about/"
+    weight = 20

@@ -1,0 +1,14 @@
+#!/bin/bash
+# BEFORE A COMMIT: what can never be taken back. A name in a commit stays in
+# the history; a later commit does not take it out.
+set -u
+here="$(dirname "$0")"
+# Author and committer must be the GitHub noreply address of tuxo83.
+for who in user.email; do
+  case "$(git config --get "$who")" in
+    *+tuxo83@users.noreply.github.com) : ;;
+    *) echo "REFUSED: commit identity must be the tuxo83 noreply address (git config user.email)."; exit 1 ;;
+  esac
+done
+node "${here}/../tools/check-ai-names.mjs" staged || exit 1
+exec "${here}/guard.sh"
