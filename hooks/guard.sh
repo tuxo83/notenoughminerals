@@ -26,8 +26,8 @@
 # that shrugs.
 # ---------------------------------------------------------------------------
 set -u
-GUARD="$(git config --get nem.guard || true)"
-[ -n "${GUARD}" ] || GUARD="${NEM_GUARD:-}"
+GUARD="$(git config --get nem.guard || git config --get parley.guard || true)"
+[ -n "${GUARD}" ] || GUARD="${NEM_GUARD:-${PARLEY_GUARD:-}}"
 if [ -z "${GUARD}" ]; then
     top="$(git rev-parse --show-toplevel 2>/dev/null || true)"
     for beside in .nem-guard .clavarium-guard; do
