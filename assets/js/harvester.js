@@ -21,7 +21,7 @@
     const k = w / 130; // sizes below are for a 130 px wide creature
     const px = (v) => `${Math.round(v * k)}px`;
     const bug = document.createElement('div');
-    Object.assign(bug.style, { position: 'absolute', left: '0', top: '0', width: px(130), height: px(110), zIndex: 50, pointerEvents: 'none' });
+    Object.assign(bug.style, { position: 'absolute', left: '0', top: '0', width: px(130), height: px(110), zIndex: 50, pointerEvents: 'none', willChange: 'transform' });
     const shadow = document.createElement('div');
     Object.assign(shadow.style, { position: 'absolute', left: px(26), top: px(96), width: px(84), height: px(10), borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(0,0,0,.45), transparent)' });
     const flyer = document.createElement('div');
@@ -47,19 +47,19 @@
     const startX = -150 * k, stopX = r.left + window.scrollX - 112 * k + r.width * 0.12;
     bug.style.top = `${top}px`;
     document.body.appendChild(bug);
-    const bob = flyer.animate([{ transform: 'translateY(0) rotate(0deg)' }, { transform: `translateY(${-5 * k}px) rotate(-2deg)` }, { transform: 'translateY(0) rotate(0deg)' }], { duration: 900, iterations: Infinity, easing: 'ease-in-out' });
-    const move = (from, to, ms, flip = 1) => bug.animate([{ transform: `translateX(${from}px) scaleX(${flip})` }, { transform: `translateX(${to}px) scaleX(${flip})` }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' }).finished;
+    const bob = flyer.animate([{ transform: 'translateY(0) rotate(0deg)' }, { transform: `translateY(${-4 * k}px) rotate(-1.5deg)` }, { transform: 'translateY(0) rotate(0deg)' }], { duration: 1500, iterations: Infinity, easing: 'ease-in-out' });
+    const move = (from, to, ms, flip = 1) => bug.animate([{ transform: `translateX(${from}px) scaleX(${flip})` }, { transform: `translateX(${to}px) scaleX(${flip})` }], { duration: ms, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'forwards' }).finished;
 
-    move(startX, stopX, 2000)
+    move(startX, stopX, 3400)
       .then(() => strike(far, near, r, 5))
       .then(() => {
         shard.style.opacity = '1';
         shard.animate([{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 250 });
         hold(far, near);
         hero.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(.45) saturate(.6)' }], { duration: 300, fill: 'forwards' });
-        return move(stopX, stopX, 250, -1); // turns round
+        return bug.animate([{ transform: `translateX(${stopX}px) scaleX(1)` }, { transform: `translateX(${stopX}px) scaleX(-1)` }], { duration: 450, easing: 'ease-in-out', fill: 'forwards' }).finished; // turns round, smoothly
       })
-      .then(() => move(stopX, -170 * k, 2600, -1))
+      .then(() => move(stopX, -170 * k, 4200, -1))
       .then(() => {
         bob.cancel(); bug.remove();
         hero.animate([{ filter: 'brightness(.45) saturate(.6)' }, { filter: 'brightness(1.25)' }, { filter: 'brightness(1)' }], { duration: 2200, fill: 'forwards' });
