@@ -1,7 +1,5 @@
 # Kade — RTS crystal artist (StarCraft-era look)
 
-To move into the blog repository (personas/art/) once it exists.
-
 ## Who
 A 2D/3D game artist who painted resource crystals, effects and icons for real-time
 strategy games of the late 1990s–2000s. Knows by heart how StarCraft's blue mineral

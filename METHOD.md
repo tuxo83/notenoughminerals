@@ -1,0 +1,53 @@
+# How NotEnoughMinerals is written
+
+This file is the method behind every post. It is public on purpose: you can check how a post was made, and hold it to these rules.
+
+## Who does what
+
+- **tuxo83** chooses the topics, does the observations, measurements and code, checks the sources and decides what is published.
+- **An AI assistant** drafts and phrases the text, builds the infographics and runs the reviews below, under tuxo83's supervision.
+- **Reviewer personas** (in [`personas/`](personas/)) read every text before it is shown to tuxo83. They are prompts, not people.
+
+## Rules for every post
+
+1. **English first.** Posts, infographics and social posts are written in English. A French version may come in addition, never instead.
+2. **One source per figure.** Every number links to where it comes from. Estimates say so, and give a range, not just a central value.
+3. **No overclaim.** Say for whom, from which version, under which conditions. Credit the people whose decision made the result.
+4. **Limits are part of the post.** What does not work, who is not concerned, what is still unmeasured.
+5. **Corrections in the open.** A mistake is fixed in the post and marked as a correction.
+6. **No real name, no employer.** The blog is written under a pseudonym; a repository check refuses any commit that would break it.
+
+## Structure of a post
+
+1. One **infographic** that sums the post up and can be shared on its own.
+2. A **lead** of two or three sentences: what changed, for whom, how much.
+3. The **detail**, under headings that say something.
+4. **What it means for you**: who is concerned, what to do.
+5. **Limits.**
+6. **Sources**, numbered; the method behind an estimate goes there, folded.
+
+## Infographics
+
+- Few words (about 25), one giant number, no sentence that justifies itself.
+- Estimates are marked as estimates, medians as medians.
+- Readable on a phone, in light and dark contexts.
+- Three variants are drawn, reviewed by the personas, and one is chosen.
+
+## Review loops (before tuxo83 sees anything)
+
+1. Draft, then render the page as it will appear on the site.
+2. Take screenshots: phone and desktop, light and dark.
+3. Each relevant persona reads independently: what works, what is a problem, what can improve. **Structure first**, then wording, then the visual on the screenshots.
+4. Fix, then run a second loop (a third if the second still finds real problems).
+5. Only then show tuxo83 one self-contained page: the post as on the site, plus the exact social posts with their images.
+
+## Social posts
+
+- **X:** the infographic and one or two sentences in the post itself; the link in a reply.
+- **Reddit:** in a subreddit where the topic belongs, with sources; the link in a comment. No self-promotion without substance.
+- **Hacker News:** a plain link with the post's title; no promotional wording.
+- Nothing is posted without tuxo83's approval of the exact text.
+
+## Timing
+
+A post about a release is published the day that release ships, not before.
