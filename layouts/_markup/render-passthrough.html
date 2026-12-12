@@ -1,0 +1,6 @@
+{{- /* Formulas rendered to HTML at build time by Hugo's embedded KaTeX: no script in the page. */ -}}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") }}
+{{- with try (transform.ToMath .Inner $opts) }}
+  {{- with .Err }}{{ warnf "math: %s" . }}<code>{{ $.Inner }}</code>
+  {{- else }}{{ .Value }}{{ $.Page.Store.Set "hasMath" true }}{{ end }}
+{{- end -}}

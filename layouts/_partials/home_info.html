@@ -1,0 +1,22 @@
+{{- with site.Params.homeInfoParams }}
+<article class="first-entry home-info">
+    <header class="entry-header">
+        <img class="nem-hero" src="{{ "logo-badge-512.png" | relURL }}" alt="NotEnoughMinerals logo"><h1>NotEnough<span>Minerals</span></h1>
+    </header>
+    <div class="entry-content md-content">
+        {{ $opts := dict "display" "block" }}
+        {{ .Content | $.Page.RenderString $opts }}
+    </div>
+    <footer class="entry-footer">
+        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+    </footer>
+</article>
+{{- end -}}
+{{- if site.Taxonomies.categories }}
+<nav class="nem-filters" aria-label="Topics">
+  <a href="{{ "posts/" | relURL }}">All</a>
+  {{- range site.Taxonomies.categories.ByCount }}
+  <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>
+  {{- end }}
+</nav>
+{{- end }}

@@ -5,10 +5,14 @@ theme = "PaperMod"
 enableRobotsTXT = true
 
 [params]
-  description = "Notes on free tools, data access and digital freedom, by tuxo83."
+  [params.footer]
+    text = "Ideas, sources and opinions: mine. Wording: AI-assisted, under my supervision."
+  description = "Know your tools. Own your data. Fix what you can. A blog by tuxo83."
   author = "tuxo83"
   defaultTheme = "auto"
   ShowReadingTime = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
   ShowShareButtons = false
   ShowCodeCopyButtons = true
   [params.assets]
@@ -18,14 +22,21 @@ enableRobotsTXT = true
     apple_touch_icon = "apple-touch-icon.png"
   [params.label]
     text = "NotEnoughMinerals"
-    icon = "logo-64.png"
-    iconHeight = 32
+    icon = "logo-badge-128.png"
+    iconHeight = 40
   [params.homeInfoParams]
     Title = "NotEnoughMinerals"
-    Content = "Free tools, your own data, and the walls being built around it."
+    Content = "Know your tools. Own your data. Fix what you can."
+  [[params.socialIcons]]
+    name = "x"
+    url = "https://x.com/Tuxo_83"
   [[params.socialIcons]]
     name = "github"
     url = "https://github.com/tuxo83"
+  # Reddit: add once the account exists
+  # [[params.socialIcons]]
+  #   name = "reddit"
+  #   url = "https://www.reddit.com/user/tuxo83"
 
 [menu]
   [[menu.main]]
@@ -33,6 +44,32 @@ enableRobotsTXT = true
     url = "posts/"
     weight = 10
   [[menu.main]]
+    name = "Topics"
+    url = "categories/"
+    weight = 15
+  [[menu.main]]
+    name = "Tags"
+    url = "tags/"
+    weight = 18
+  [[menu.main]]
     name = "About"
     url = "about/"
     weight = 20
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)'], ['$', '$']]
+  [markup.highlight]
+    noClasses = false
+    style = "github-dark"
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"

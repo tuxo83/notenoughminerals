@@ -1,0 +1,16 @@
+{{- /* Not in extend_footer: PaperMod caches the footer per page kind. */ -}}
+{{- if and .IsPage (findRE "```mermaid" .RawContent 1) }}
+<script type="module">
+  import mermaid from '{{ "vendor/mermaid/mermaid.esm.min.mjs" | relURL }}';
+  const dark = () => document.documentElement.dataset.theme === 'dark' || document.body.classList.contains('dark');
+  const d = dark();
+  mermaid.initialize({ startOnLoad: true, securityLevel: 'strict', theme: 'base', themeVariables: {
+    fontFamily: 'system-ui, sans-serif', background: 'transparent',
+    primaryColor: d ? '#0e2a44' : '#d9f3fc', primaryBorderColor: d ? '#3fd4ff' : '#0a8fc4',
+    primaryTextColor: d ? '#e3f4ff' : '#0d1b2e', lineColor: d ? '#8fa6bf' : '#4d5d72',
+    secondaryColor: d ? '#13213a' : '#e9eef5', tertiaryColor: d ? '#0d1728' : '#ffffff',
+    xyChart: { plotColorPalette: d ? '#3fd4ff' : '#0a8fc4', backgroundColor: 'transparent',
+      titleColor: d ? '#e3f4ff' : '#0d1b2e', xAxisLabelColor: d ? '#c9d7e6' : '#1a2638', yAxisLabelColor: d ? '#c9d7e6' : '#1a2638',
+      xAxisLineColor: d ? '#8fa6bf' : '#4d5d72', yAxisLineColor: d ? '#8fa6bf' : '#4d5d72', xAxisTickColor: d ? '#8fa6bf' : '#4d5d72', yAxisTickColor: d ? '#8fa6bf' : '#4d5d72' } } });
+</script>
+{{- end }}

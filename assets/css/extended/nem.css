@@ -1,0 +1,32 @@
+/* NotEnoughMinerals look: deep-space navy (dark), cool paper (light), mineral cyan accent */
+@font-face { font-family: "Saira"; font-weight: 500; font-display: swap; src: url("../../fonts/saira-500.woff2") format("woff2"); }
+@font-face { font-family: "Saira"; font-weight: 700; font-display: swap; src: url("../../fonts/saira-700.woff2") format("woff2"); }
+:root {
+  --theme: #f6f8fb; --entry: #ffffff; --primary: #0d1b2e; --secondary: #4d5d72;
+  --tertiary: #d5dde8; --content: #1a2638; --code-bg: #e9eef5; --border: #e1e7ef;
+  --accent: #0a8fc4; --accent-soft: #d9f3fc;
+}
+:root[data-theme="dark"] {
+  --theme: #060c19; --entry: #0d1728; --primary: #e3f4ff; --secondary: #8fa6bf;
+  --tertiary: #1c2b42; --content: #c9d7e6; --code-bg: #13213a; --code-block-bg: #0d1728;
+  --border: #16243a; --accent: #3fd4ff; --accent-soft: #0e2a44;
+}
+.list { background: var(--theme); }
+.logo a { display: flex; align-items: center; gap: 10px; font-family: "Saira", system-ui, sans-serif; font-weight: 700; letter-spacing: .3px; }
+.logo a img { height: 40px !important; width: 40px; border-radius: 50%; }
+.logo a .nem-min { color: var(--accent); }
+.home-info .entry-content, .post-content a, .entry-footer a { color: var(--accent); }
+.home-info { text-align: center; padding-block: 8px 20px; }
+.home-info .nem-hero { width: 168px; height: 168px; margin: 0 auto 14px; display: block; filter: drop-shadow(0 0 24px rgba(40,200,240,.35)); }
+.home-info .entry-header h1 { font-family: "Saira", system-ui, sans-serif; font-weight: 700; font-size: 44px; letter-spacing: .5px; }
+.home-info .entry-header h1 span { color: var(--accent); }
+.home-info .entry-content { color: var(--secondary) !important; font-size: 18px; }
+.post-entry { border: 1px solid var(--border); border-left: 3px solid var(--accent); }
+.post-entry:hover { border-color: var(--accent); }
+.entry-header h2, .post-title { font-family: "Saira", system-ui, sans-serif; font-weight: 700; }
+.nem-tag { display: inline-block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+@media (max-width: 600px) { .home-info .entry-header h1 { font-size: 32px; } .home-info .nem-hero { width: 128px; height: 128px; } }
+.nem-filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 4px 0 8px; }
+.nem-filters a { border: 1px solid var(--border); border-radius: 999px; padding: 4px 14px; font-size: 14px; color: var(--primary); background: var(--entry); }
+.nem-filters a:hover { border-color: var(--accent); color: var(--accent); }
+.nem-filters a span { color: var(--secondary); font-size: 12px; margin-left: 4px; }

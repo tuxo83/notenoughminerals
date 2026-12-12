@@ -1,0 +1,3 @@
+{{- /* Diagrams: drawn in the browser by our own copy of Mermaid (static/vendor), loaded only on pages that have one. */ -}}
+<pre class="mermaid">{{ .Inner | htmlEscape | safeHTML }}</pre>
+{{- .Page.Store.Set "hasMermaid" true -}}
