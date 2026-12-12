@@ -1,0 +1,5 @@
+{{- /* Links in posts: an outside site opens in a new tab (the reader keeps the post open); links inside the site stay in the same tab. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $external := and $u.IsAbs (ne $u.Host (urls.Parse site.BaseURL).Host) -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /* keep the trailing whitespace out */ -}}

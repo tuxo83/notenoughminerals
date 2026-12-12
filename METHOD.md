@@ -43,7 +43,7 @@ This file is the method behind every post. It is public on purpose: you can chec
 
 ## Format of the files
 
-Posts are plain Markdown (CommonMark) with a short front matter (title, date, categories, tags). When Markdown is not enough, only basic HTML tags are used, such as `<details>` for a folded section. No generator-specific shortcodes: the posts must move unchanged to any other tool.
+Posts are plain Markdown (CommonMark) with a short front matter (title, date, categories, tags). When Markdown is not enough, only basic HTML tags are used, such as `<details>` for a folded section. No generator-specific shortcodes: the posts must move unchanged to any other tool. Links to other sites open in a new tab (done by the site, not written in the posts).
 
 ## Checked by a machine
 
