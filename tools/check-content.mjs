@@ -11,6 +11,10 @@
  * and for each post under content/posts/ that is not a draft:
  *   4. a review record reviews/<post>.md with at least two "## Round"
  *      sections: the persona loops of METHOD.md, written down.
+ * And in every text a reader sees (content/, layouts/, reviews/ with the
+ * social posts, static/*.html):
+ *   5. the site's name written as the charter says, NotEnoughMinerals.eu;
+ *      in an address after "://" (a link's target) any case is fine.
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, basename, relative } from 'node:path';
@@ -43,6 +47,22 @@ for (const file of files) {
         if (!existsSync(review)) problems.push(`${rel}: no review record reviews/${basename(file)} (persona loops, see METHOD.md)`);
         else if ((readFileSync(review, 'utf8').match(/^## Round/gm) || []).length < 2) problems.push(`reviews/${basename(file)}: fewer than two "## Round" sections`);
     }
+}
+/* 5. The name as the charter writes it. */
+const NAME = 'NotEnoughMinerals.eu';
+const seen = [];
+const walkAll = (d, keep) => { if (!existsSync(d)) return; for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walkAll(p, keep) : keep(p) && seen.push(p); } };
+walkAll(join(root, 'content'), (p) => p.endsWith('.md'));
+walkAll(join(root, 'layouts'), (p) => /\.(html|md)$/.test(p));
+walkAll(join(root, 'reviews'), (p) => p.endsWith('.md'));
+walkAll(join(root, 'static'), (p) => p.endsWith('.html'));
+for (const file of seen) {
+    readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+        for (const m of line.matchAll(/notenoughminerals\.eu/gi)) {
+            if (m[0] === NAME || line.slice(Math.max(0, m.index - 3), m.index) === '://') continue;
+            problems.push(`${relative(root, file)}:${i + 1}: write the site's name "${NAME}" (charter), not "${m[0]}"`);
+        }
+    });
 }
 if (problems.length) { console.error('REFUSED by tools/check-content.mjs (see METHOD.md):\n  ' + problems.join('\n  ')); process.exit(1); }
 console.log(`content: ${files.length} files follow METHOD.md`);
