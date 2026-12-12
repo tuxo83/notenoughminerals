@@ -41,6 +41,10 @@ This file is the method behind every post. It is public on purpose: you can chec
 4. Fix, then run a second loop (a third if the second still finds real problems).
 5. Only then show tuxo83 one self-contained page: the post as on the site, plus the exact social posts with their images.
 
+## Format of the files
+
+Posts are plain Markdown (CommonMark) with a short front matter (title, date, categories, tags). When Markdown is not enough, only basic HTML tags are used, such as `<details>` for a folded section. No generator-specific shortcodes: the posts must move unchanged to any other tool.
+
 ## Social posts
 
 - **X:** the infographic and one or two sentences in the post itself; the link in a reply.
