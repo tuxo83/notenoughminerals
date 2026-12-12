@@ -25,7 +25,7 @@ jobs:
           submodules: recursive
           persist-credentials: false
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Posts follow METHOD.md
         run: node tools/check-content.mjs
       - name: Build
