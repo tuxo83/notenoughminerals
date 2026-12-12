@@ -1,2 +1,4 @@
 {{- /* KaTeX style only on pages with a formula ($...$, $$...$$, \(...\), \[...\]) */ -}}
 {{- if and .IsPage (findRE `\$[^$\s][^$]*\$|\\\(|\\\[` .RawContent 1) }}<link rel="stylesheet" href="{{ "vendor/katex/katex.min.css" | relURL }}">{{ end }}
+{{- /* The home crystal's easter egg (assets/js/harvester.js), home page only. */ -}}
+{{- if .IsHome }}{{ with resources.Get "js/harvester.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}{{ end }}
