@@ -11,4 +11,5 @@ for who in user.email; do
   esac
 done
 node "${here}/../tools/check-ai-names.mjs" staged || exit 1
+node "${here}/../tools/check-content.mjs" || exit 1
 exec "${here}/guard.sh"

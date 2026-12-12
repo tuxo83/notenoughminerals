@@ -45,6 +45,10 @@ This file is the method behind every post. It is public on purpose: you can chec
 
 Posts are plain Markdown (CommonMark) with a short front matter (title, date, categories, tags). When Markdown is not enough, only basic HTML tags are used, such as `<details>` for a folded section. No generator-specific shortcodes: the posts must move unchanged to any other tool.
 
+## Checked by a machine
+
+`tools/check-content.mjs` runs before every commit (`hooks/pre-commit`) and before every publication (the workflow). It refuses a post with no front matter, a generator shortcode, an HTML tag outside the short allowed list, or no review record in `reviews/` with at least two rounds.
+
 ## Social posts
 
 - **X:** the infographic and one or two sentences in the post itself; the link in a reply.

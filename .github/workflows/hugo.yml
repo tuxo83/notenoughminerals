@@ -26,6 +26,8 @@ jobs:
           persist-credentials: false
       - id: pages
         uses: actions/configure-pages@v5
+      - name: Posts follow METHOD.md
+        run: node tools/check-content.mjs
       - name: Build
         run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
       - uses: actions/upload-pages-artifact@v3
