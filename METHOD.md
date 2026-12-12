@@ -17,6 +17,14 @@ This file is the method behind every post. It is public on purpose: you can chec
 5. **Corrections in the open.** A mistake is fixed in the post and marked as a correction.
 6. **No real name, no employer.** The blog is written under a pseudonym; a repository check refuses any commit that would break it.
 
+## Before writing: one post or several?
+
+For each subject, decide first, and write the answer in the review record:
+
+- **One post or a series?** One post per idea a reader can take away; a subject with several ideas becomes a short series, each post standing on its own and linking to the others.
+- **Which networks, how many messages?** One message per post and per network where the subject truly belongs; never the same message everywhere, never a message without a real subject.
+- **When?** Tied to a date that matters to the reader (a release, a deadline), not to our own calendar.
+
 ## Structure of a post
 
 1. One **infographic** that sums the post up and can be shared on its own.
