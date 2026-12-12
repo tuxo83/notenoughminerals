@@ -1,8 +1,7 @@
 name: Publish site
-# Manual until the domain is bought and Pages is turned on; then put back:
-#   push:
-#     branches: [main]
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

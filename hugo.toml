@@ -1,5 +1,4 @@
-# Temporary address until the NotEnoughMinerals.eu domain is bought (then: baseURL + static/CNAME)
-baseURL = "https://tuxo83.github.io/notenoughminerals/"
+baseURL = "https://notenoughminerals.eu/"
 languageCode = "en"
 title = "NotEnoughMinerals"
 theme = "PaperMod"
