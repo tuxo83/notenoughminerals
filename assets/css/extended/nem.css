@@ -17,7 +17,7 @@
 .logo a .nem-min { color: var(--accent); }
 .home-info .entry-content, .post-content a, .entry-footer a { color: var(--accent); }
 .home-info { text-align: center; padding-block: 8px 20px; }
-.home-info .nem-hero { width: 168px; height: 168px; margin: 0 auto 14px; display: block; filter: drop-shadow(0 0 24px rgba(40,200,240,.35)); }
+.home-info .nem-hero { width: 168px; height: 168px; margin: 0 auto 14px; display: block; }
 .home-info .entry-header h1 { font-family: "Saira", system-ui, sans-serif; font-weight: 700; font-size: 44px; letter-spacing: .5px; }
 .home-info .entry-header h1 span { color: var(--accent); }
 .home-info .entry-content { color: var(--secondary) !important; font-size: 18px; }
