@@ -54,6 +54,7 @@ Posts are plain Markdown (CommonMark) with a short front matter (title, date, ca
 - **X:** the infographic and one or two sentences in the post itself; the link in a reply.
 - **Reddit:** in a subreddit where the topic belongs, with sources; the link in a comment. No self-promotion without substance.
 - **Hacker News:** a plain link with the post's title; no promotional wording.
+- **No self-promotion.** A post on a network is about a real subject: it brings a real solution, or points to a real, argued opinion. Never "new blog", "new post" or "follow me" for their own sake.
 - Nothing is posted without tuxo83's approval of the exact text.
 
 ## Timing
