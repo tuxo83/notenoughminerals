@@ -68,3 +68,10 @@ Posts are plain Markdown (CommonMark) with a short front matter (title, date, ca
 ## Timing
 
 A post about a release is published the day that release ships, not before.
+
+## Every post: the reader's path, never a dead end (owner rule, 13-12-2026)
+1. Title and subtitle: the reader grasps the subject and its meaning.
+2. Body: the detail, sourced.
+3. Infographics: each one stands alone with one sentence, so readers can repost it.
+4. Conclusion: open, or a clear next step for the reader — or says plainly there is nothing to do (it is automatic, wait for X). Never end on a problem alone.
+5. One editorial-line persona per post, built with the owner from our exchanges and validated by him, used at every review.
