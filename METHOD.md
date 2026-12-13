@@ -75,3 +75,5 @@ A post about a release is published the day that release ships, not before.
 3. Infographics: each one stands alone with one sentence, so readers can repost it.
 4. Conclusion: open, or a clear next step for the reader — or says plainly there is nothing to do (it is automatic, wait for X). Never end on a problem alone.
 5. One editorial-line persona per post, built with the owner from our exchanges and validated by him, used at every review.
+
+The same path applies to every social post (X, Reddit, Hacker News, others): first line states the meaning, one sourced detail, the visual when there is one, and an open end or a next step for the reader (an action, a question, or the link to the post). Never a problem alone. Reviewed by the same personas, including the post's editorial-line persona.
